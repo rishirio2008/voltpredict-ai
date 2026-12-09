@@ -13,7 +13,7 @@ await cp(join(root, "index.html"), join(out, "index.html"));
 for (const dir of ["css", "js"]) {
   await cp(join(root, dir), join(out, dir), { recursive: true });
 }
-for (const f of ["robots.txt", "sitemap.xml"]) {
+for (const f of ["robots.txt", "sitemap.xml", "google26e6e7b07e64769e.html"]) {
   try { await cp(join(root, f), join(out, f)); } catch (e) { /* skip if missing */ }
 }
 
