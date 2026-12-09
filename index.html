@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>VoltPredict AI — Smart Electricity Consumption Prediction Using ML</title>
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M35 12L18 35H31L28 52L46 28H33L35 12Z' fill='%23fff'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- ======================= DECORATIVE BACKDROP (transparent) ======================= -->
+<div class="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <g id="vp-pylon" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 320 L78 58 M160 320 L102 58" />
+        <path d="M78 58 L90 36 L102 58" />
+        <path d="M20 70 H160 M35 120 H145 M50 165 H130" />
+        <path d="M20 70 V92 M160 70 V92 M35 120 V140 M145 120 V140 M50 165 V183 M130 165 V183" />
+        <path d="M79 58 L121 150 M101 58 L59 150 M59 150 L134 210 M121 150 L46 210 M46 210 L148 270 M134 210 L32 270" />
+        <path d="M32 270 H148" />
+      </g>
+      <g id="vp-bulb" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 8a24 24 0 0 0-14 43c3 2 4 6 4 9h20c0-3 1-7 4-9A24 24 0 0 0 32 8Z" />
+        <path d="M20 72h24M24 84h16M29 94h6" />
+        <path d="M32 26l-7 14h9l-5 13 14-18h-9l5-9z" />
+      </g>
+      <g id="vp-socket" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="0" y="0" width="72" height="72" rx="16" />
+        <circle cx="26" cy="30" r="3.5" />
+        <circle cx="46" cy="30" r="3.5" />
+        <path d="M36 40v12" />
+      </g>
+      <g id="vp-ac" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="0" y="0" width="124" height="46" rx="9" />
+        <path d="M14 32h96" />
+        <circle cx="104" cy="19" r="4" />
+        <path d="M30 54c0 6 6 8 6 14M62 54c0 6 6 8 6 14M94 54c0 6 6 8 6 14" />
+      </g>
+      <g id="vp-fridge" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="0" y="0" width="70" height="122" rx="10" />
+        <path d="M0 46h70M18 22h9M18 60h9" />
+      </g>
+      <linearGradient id="vp-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0" />
+        <stop offset="0.45" stop-color="#fff" stop-opacity="0.7" />
+        <stop offset="1" stop-color="#fff" stop-opacity="1" />
+      </linearGradient>
+      <mask id="vp-fade-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="560">
+        <rect x="0" y="0" width="1440" height="560" fill="url(#vp-fade)" />
+      </mask>
+    </defs>
+
+    <g transform="translate(0 -352)" mask="url(#vp-fade-mask)">
+    <!-- transmission lines between tower arms -->
+    <g class="bg-wires" fill="none" stroke="#2563eb" stroke-width="1.2">
+      <path d="M196 637 Q289 676 382 637 M536 637 Q629 676 722 637 M876 637 Q969 676 1062 637 M1216 637 Q1309 676 1402 637" />
+      <path d="M180 692 Q289 729 382 692 M520 692 Q629 729 722 692 M860 692 Q969 729 1062 692 M1200 692 Q1309 729 1402 692" />
+      <path d="M163 742 Q289 776 415 742 M503 742 Q629 776 755 742 M843 742 Q969 776 1095 742 M1183 742 Q1309 776 1435 742" />
+    </g>
+
+    <!-- pylons -->
+    <g class="bg-pylons" fill="none" stroke="#2563eb" stroke-width="1.5">
+      <use href="#vp-pylon" transform="translate(20 560) scale(1.1)" />
+      <use href="#vp-pylon" transform="translate(360 548) scale(1.14)" />
+      <use href="#vp-pylon" transform="translate(700 560) scale(1.1)" />
+      <use href="#vp-pylon" transform="translate(1040 548) scale(1.14)" />
+      <use href="#vp-pylon" transform="translate(1380 560) scale(1.1)" />
+    </g>
+
+    <!-- appliances -->
+    <g class="bg-appliances" fill="none" stroke="#0d9488" stroke-width="1.6" transform="translate(0 236)">
+      <use href="#vp-bulb" transform="translate(1270 150) scale(1.2)" />
+      <use href="#vp-ac" transform="translate(1150 148)" />
+      <use href="#vp-socket" transform="translate(1330 300) scale(0.9)" />
+      <use href="#vp-fridge" transform="translate(960 236) scale(0.9)" />
+      <use href="#vp-bulb" transform="translate(210 250) scale(0.9)" />
+      <use href="#vp-socket" transform="translate(60 170) scale(0.8)" />
+    </g>
+    </g>
+  </svg>
+</div>
+
+<div class="tooltip-box" id="chartTooltip" role="status" aria-live="polite"></div>
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<!-- ============================ AUTHENTICATION ============================ -->
+<div class="auth-wrap" id="authView">
+  <main class="auth-card">
+    <div class="auth-brand">
+      <svg class="logo" width="54" height="54" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#lg)" />
+        <path d="M35 11L17 36H30L27 53L47 27H33L35 11Z" fill="#fff" />
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2563eb" /><stop offset="1" stop-color="#06b6d4" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1 class="auth-title">Volt<span>Predict</span> AI</h1>
+      <p class="auth-sub">Smart Electricity Consumption Prediction Using Machine Learning</p>
+    </div>
+
+    <div class="auth-tabs" role="tablist" aria-label="Authentication">
+      <button class="auth-tab is-active" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Sign In</button>
+      <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false" aria-controls="registerForm">Register</button>
+    </div>
+
+    <p class="auth-storage-warn hidden" id="authStorageWarn" role="status"></p>
+
+    <p class="form-message" id="authError" role="alert"></p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="l_email">Email address</label>
+        <input type="email" id="l_email" name="email" autocomplete="username" placeholder="you@example.com" required />
+      </div>
+      <div class="field">
+        <label for="l_pass">Password</label>
+        <input type="password" id="l_pass" name="password" autocomplete="current-password" placeholder="Your password" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign in to dashboard</button>
+      <div class="notice" id="demoNotice">
+        <div class="notice-row">
+          <strong>Demo examiner account</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="quickDemoBtn">Instant demo login</button>
+        </div>
+        <p class="notice-meta">admin@voltpredict.in &middot; Demo@1234</p>
+      </div>
+    </form>
+
+    <form id="registerForm" class="hidden" novalidate>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="r_name">Full name</label>
+          <input type="text" id="r_name" name="name" autocomplete="name" placeholder="e.g., Priya Nair" required />
+        </div>
+        <div class="field span-2">
+          <label for="r_email">Email address</label>
+          <input type="email" id="r_email" name="email" autocomplete="email" placeholder="priya@example.com" required />
+        </div>
+        <div class="field">
+          <label for="r_city">City</label>
+          <input type="text" id="r_city" name="city" value="Bengaluru" required />
+        </div>
+        <div class="field">
+          <label for="r_occ">Occupants</label>
+          <input type="number" id="r_occ" name="occupants" value="4" min="1" max="30" required />
+        </div>
+        <div class="field">
+          <label for="r_tariff">Tariff</label>
+          <select id="r_tariff" name="tariff">
+            <option value="domestic">Domestic</option>
+            <option value="commercial">Commercial</option>
+            <option value="industrial">Industrial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r_pass">Password</label>
+          <input type="password" id="r_pass" name="password" autocomplete="new-password" minlength="8" placeholder="Min 8 characters" required />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create account &amp; launch</button>
+      <p class="hint">Each account keeps its own meter readings, predictions and preferences in this browser.</p>
+    </form>
+  </main>
+</div>
+
+<!-- ============================ APPLICATION SHELL ============================ -->
+<div class="shell hidden" id="appShell">
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand">
+      <svg class="logo" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#lg2)" />
+        <path d="M35 11L17 36H30L27 53L47 27H33L35 11Z" fill="#fff" />
+        <defs>
+          <linearGradient id="lg2" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2563eb" /><stop offset="1" stop-color="#06b6d4" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <div class="brand-title">Volt<span>Predict</span> AI</div>
+        <div class="brand-sub">Energy Intelligence</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <p class="nav-label">Core platform</p>
+      <button class="nav-btn is-active" type="button" data-sec="dashboard">Dashboard</button>
+      <button class="nav-btn" type="button" data-sec="monitoring">Meter Monitoring</button>
+      <button class="nav-btn" type="button" data-sec="prediction">ML Prediction</button>
+      <p class="nav-label">Data &amp; ML models</p>
+      <button class="nav-btn" type="button" data-sec="dataset">Dataset Upload &amp; Train</button>
+      <button class="nav-btn" type="button" data-sec="evaluation">Model Evaluation</button>
+      <button class="nav-btn" type="button" data-sec="analytics">Interactive Analytics</button>
+      <p class="nav-label">Billing &amp; insights</p>
+      <button class="nav-btn" type="button" data-sec="calculator">Bill Calculator (₹)</button>
+      <button class="nav-btn" type="button" data-sec="payment">Pay Bill (UPI)</button>
+      <button class="nav-btn" type="button" data-sec="recommendations">Smart Recommendations</button>
+      <button class="nav-btn" type="button" data-sec="reports">Reports &amp; Exports</button>
+      <p class="nav-label">Account</p>
+      <button class="nav-btn" type="button" data-sec="profile">User Profile</button>
+      <button class="nav-btn nav-btn-danger" type="button" id="logoutBtn">Logout</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="pill"><span class="dot" aria-hidden="true"></span><span id="sidebarModelBadge">Random Forest active</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <div>
+          <h2 class="topbar-title" id="pageTitle">Dashboard</h2>
+          <p class="topbar-sub">Smart Electricity Consumption Prediction Using Machine Learning</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="badge" id="topUserBadge">Demo User</span>
+        <span class="badge badge-green" id="topR2Badge">RF R² 0.8657</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 1. DASHBOARD -->
+      <section class="section is-active" id="sec-dashboard" aria-labelledby="pageTitle">
+        <div class="grid g-5 mb-15" id="dashKpis"></div>
+        <div class="grid g-75 mb-15">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Electricity consumption trends</h3>
+              <div class="seg" role="group" aria-label="Trend granularity">
+                <button class="btn btn-outline btn-sm is-active" type="button" data-trend="daily">Daily</button>
+                <button class="btn btn-outline btn-sm" type="button" data-trend="weekly">Weekly</button>
+                <button class="btn btn-outline btn-sm" type="button" data-trend="monthly">Monthly</button>
+              </div>
+            </div>
+            <div class="chart-wrap"><canvas id="cDashTrend" role="img" aria-label="Consumption trend chart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Actual vs predicted consumption</h3>
+              <span class="badge badge-green" id="dashTestBadge">Test set</span>
+            </div>
+            <div class="chart-wrap"><canvas id="cDashAvp" role="img" aria-label="Actual versus predicted chart"></canvas></div>
+          </div>
+        </div>
+        <div class="grid g-2">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Appliance energy share (%)</h3></div>
+            <div class="chart-wrap"><canvas id="cDashApp" role="img" aria-label="Appliance energy share chart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Day-of-week average usage (kWh)</h3></div>
+            <div class="chart-wrap"><canvas id="cDashDow" role="img" aria-label="Day of week usage chart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. METER MONITORING -->
+      <section class="section" id="sec-monitoring">
+        <div class="grid g-12">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Log smart meter reading</h3></div>
+            <form id="monForm" novalidate>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="m_date">Reading date</label>
+                  <input type="date" id="m_date" required />
+                </div>
+                <div class="field">
+                  <label for="m_kwh">Actual usage (kWh)</label>
+                  <input type="number" step="0.01" min="0.1" id="m_kwh" value="19.5" required />
+                </div>
+                <div class="field">
+                  <label for="m_hrs">Usage hours</label>
+                  <input type="number" step="0.5" min="0.5" max="24" id="m_hrs" value="11.5" required />
+                </div>
+                <div class="field">
+                  <label for="m_temp">Temperature (°C)</label>
+                  <input type="number" step="0.1" min="-10" max="60" id="m_temp" value="30.2" required />
+                </div>
+                <div class="field">
+                  <label for="m_hum">Humidity (%)</label>
+                  <input type="number" step="0.1" min="0" max="100" id="m_hum" value="56.0" required />
+                </div>
+                <div class="field span-2">
+                  <label for="m_occ">Occupants</label>
+                  <input type="number" min="1" max="30" id="m_occ" value="4" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block mt-1">Save reading &amp; compute ML baseline</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Consumption ledger (<span id="monCount">0</span> records)</h3>
+              <input type="text" id="monFilter" class="input-compact" placeholder="Filter YYYY-MM…" aria-label="Filter ledger by month" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th><th scope="col">Day</th><th scope="col">Temp / Hum</th>
+                    <th scope="col">Actual (kWh)</th><th scope="col">ML expected</th><th scope="col">Bill (₹)</th><th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="monTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ML PREDICTION -->
+      <section class="section" id="sec-prediction">
+        <div class="grid g-12 mb-15">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">ML prediction input parameters</h3></div>
+            <form id="predForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="p_prev">Previous consumption (kWh)</label><input type="number" step="0.01" min="0" id="p_prev" required /></div>
+                <div class="field"><label for="p_hist">Historical 7-day avg (kWh)</label><input type="number" step="0.01" min="0" id="p_hist" required /></div>
+                <div class="field"><label for="p_temp">Temperature (°C)</label><input type="number" step="0.1" id="p_temp" required /></div>
+                <div class="field"><label for="p_hum">Humidity (%)</label><input type="number" step="0.1" min="0" max="100" id="p_hum" required /></div>
+                <div class="field"><label for="p_occ">Occupants</label><input type="number" min="1" max="30" id="p_occ" required /></div>
+                <div class="field"><label for="p_hrs">Usage hours / day</label><input type="number" step="0.5" min="0.5" max="24" id="p_hrs" required /></div>
+                <div class="field">
+                  <label for="p_day">Day of week</label>
+                  <select id="p_day">
+                    <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                    <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="p_tariff">Tariff category (₹)</label>
+                  <select id="p_tariff">
+                    <option value="domestic">Domestic (LT-1)</option>
+                    <option value="commercial">Commercial (LT-2)</option>
+                    <option value="industrial">Industrial (LT-3)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block mt-1">Run Linear Regression &amp; Random Forest</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Model comparison forecast</h3>
+              <span class="badge badge-green" id="predBestBadge">Random Forest</span>
+            </div>
+            <div class="grid g-3 mb-1" id="predCards"></div>
+            <div class="pred-bill-strip" id="predBillStrip"></div>
+            <div class="table-wrap mb-1">
+              <table>
+                <thead>
+                  <tr><th scope="col">Algorithm</th><th scope="col">Next day</th><th scope="col">Weekly (7d)</th><th scope="col">Monthly (30d)</th><th scope="col">Monthly bill</th></tr>
+                </thead>
+                <tbody id="predCompBody"></tbody>
+              </table>
+            </div>
+            <div class="chart-wrap chart-sm"><canvas id="cPred7" role="img" aria-label="Seven day forecast chart"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Prediction history</h3>
+            <button class="btn btn-outline btn-sm" type="button" id="clearPredHist">Clear</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Day</th><th scope="col">Temp / Hum</th><th scope="col">LR next-day</th><th scope="col">RF next-day</th><th scope="col">RF monthly</th><th scope="col">Est. bill</th></tr>
+              </thead>
+              <tbody id="predHistBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DATASET -->
+      <section class="section" id="sec-dataset">
+        <div class="grid g-4 mb-15" id="dsStatsCards"></div>
+        <div class="card mb-15">
+          <div class="card-head">
+            <h3 class="card-title">Upload a CSV dataset &amp; retrain both models live</h3>
+            <div class="row-actions">
+              <input type="file" id="csvUploadInput" accept=".csv,text/csv" aria-label="Upload CSV dataset" />
+              <button class="btn btn-outline btn-sm" type="button" id="restoreSampleBtn">Restore sample dataset</button>
+            </div>
+          </div>
+          <div id="csvUploadReport" class="notice">
+            Upload a CSV with <code>actual_consumption</code>, <code>temperature</code>, <code>humidity</code>,
+            <code>occupants</code>, <code>usage_hours</code>, <code>day_of_week</code> (optionally
+            <code>previous_consumption</code>, <code>historical_usage</code>). Missing values are dropped or filled,
+            duplicates removed, the split is chronological 80/20, and both models retrain in your browser.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Active dataset preview (first 15 rows)</h3></div>
+          <div class="table-wrap"><table id="dsPreviewTable"></table></div>
+        </div>
+      </section>
+
+      <!-- 5. EVALUATION -->
+      <section class="section" id="sec-evaluation">
+        <div class="grid g-2 mb-15" id="evalCards"></div>
+        <div class="card mb-15">
+          <div class="card-head">
+            <h3 class="card-title">Quantitative evaluation matrix</h3>
+            <span class="badge" id="evalSourceBadge">Reference training run</span>
+          </div>
+          <div class="table-wrap"><table id="evalTable"></table></div>
+        </div>
+        <div class="grid g-2 mb-15">
+          <div class="card"><div class="card-head"><h3 class="card-title">Error metrics (MAE, MSE, RMSE)</h3></div><div class="chart-wrap"><canvas id="cEvalErr" role="img" aria-label="Error metrics chart"></canvas></div></div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Feature importance (%)</h3></div><div class="chart-wrap"><canvas id="cEvalImp" role="img" aria-label="Feature importance chart"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Held-out test set: actual vs Linear Regression vs Random Forest</h3></div>
+          <div class="chart-wrap"><canvas id="cEvalSeries" role="img" aria-label="Test set comparison chart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 6. ANALYTICS -->
+      <section class="section" id="sec-analytics">
+        <div class="grid g-2 mb-15">
+          <div class="card"><div class="card-head"><h3 class="card-title">Daily consumption (last 30 days)</h3></div><div class="chart-wrap"><canvas id="cAnaDaily" role="img" aria-label="Daily consumption chart"></canvas></div></div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Weekly totals (last 12 weeks)</h3></div><div class="chart-wrap"><canvas id="cAnaWeekly" role="img" aria-label="Weekly totals chart"></canvas></div></div>
+        </div>
+        <div class="grid g-2">
+          <div class="card"><div class="card-head"><h3 class="card-title">Monthly consumption (kWh)</h3></div><div class="chart-wrap"><canvas id="cAnaMonthly" role="img" aria-label="Monthly consumption chart"></canvas></div></div>
+          <div class="card"><div class="card-head"><h3 class="card-title">Estimated monthly bill (₹)</h3></div><div class="chart-wrap"><canvas id="cAnaBills" role="img" aria-label="Monthly bill chart"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- 7. BILL CALCULATOR -->
+      <section class="section" id="sec-calculator">
+        <div class="grid g-2">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Electricity bill calculator (₹)</h3></div>
+            <div class="form-grid mb-1">
+              <div class="field"><label for="calcUnits">Monthly units (kWh)</label><input type="number" id="calcUnits" step="1" min="0" max="100000" value="420" /></div>
+              <div class="field">
+                <label for="calcTariff">Tariff category</label>
+                <select id="calcTariff">
+                  <option value="domestic">Domestic / Residential (LT-1)</option>
+                  <option value="commercial">Commercial / Office (LT-2)</option>
+                  <option value="industrial">Industrial (LT-3)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="button" id="btnCalcBill">Calculate slab breakdown</button>
+            <hr class="rule" />
+            <h4 class="card-subtitle">Appliance load estimator</h4>
+            <div class="form-grid">
+              <div class="field"><label for="apAc">AC hours/day (1.5 kW)</label><input type="number" id="apAc" value="6" min="0" max="24" /></div>
+              <div class="field"><label for="apLed">LED lights (12 W, 6 h)</label><input type="number" id="apLed" value="8" min="0" /></div>
+              <div class="field"><label for="apFan">Ceiling fans (55 W, 10 h)</label><input type="number" id="apFan" value="3" min="0" /></div>
+              <div class="field"><label for="apBase">Fridge + tech (kWh/day)</label><input type="number" id="apBase" value="4.5" step="0.5" min="0" /></div>
+            </div>
+            <button class="btn btn-outline btn-block mt-1" type="button" id="btnEstApp">Apply appliance estimate</button>
+          </div>
+          <div class="card" id="calcResultCard"></div>
+        </div>
+      </section>
+
+      <!-- 7b. PAY BILL (UPI) -->
+      <section class="section" id="sec-payment">
+        <div class="grid g-12 mb-15">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Pay your electricity bill</h3>
+              <span class="badge" id="payModeBadge">FamPay UPI</span>
+            </div>
+            <div class="pay-mode" id="payMode">
+              <div class="seg" role="group" aria-label="What you are paying for">
+                <button class="btn btn-outline btn-sm is-active" type="button" data-paymode="monthly">Monthly bill</button>
+                <button class="btn btn-outline btn-sm" type="button" data-paymode="daily">Daily usage</button>
+              </div>
+              <div class="field pay-day hidden" id="payDayField">
+                <label for="payDay">Usage date</label>
+                <input type="date" id="payDay" />
+              </div>
+            </div>
+
+            <div id="payBillSummary"></div>
+
+            <h4 class="card-subtitle mt-1">Preferred UPI app</h4>
+            <div class="pay-apps" id="payApps" role="radiogroup" aria-label="UPI app"></div>
+
+            <div class="pay-actions mt-1">
+              <button class="btn btn-primary btn-block" type="button" id="payStartBtn">Pay with Google Pay</button>
+              <button class="btn btn-outline" type="button" id="payCopyLink">Copy payment link</button>
+            </div>
+            <p class="hint" id="payHint">Opens your UPI app with this bill's amount to Rishi R prefilled.</p>
+
+            <div class="pay-qr-block" id="payQrBlock">
+              <div class="pay-qr-media">
+                <div class="pay-qr-card">
+                  <p class="pay-qr-payee">Rishi R</p>
+                  <p class="pay-qr-vpa">9363910805@fam</p>
+                  <div class="pay-qr-frame">
+                    <canvas id="payQr" width="232" height="232" role="img" aria-label="FamPay UPI QR code to pay Rishi R for the current bill"></canvas>
+                  </div>
+                  <p class="pay-qr-brand">famapp</p>
+                </div>
+              </div>
+              <div class="pay-qr-copy">
+                <h4 class="card-subtitle">Scan with any UPI app</h4>
+                <p class="summary-note">This is the payee's FamPay wallet QR with <strong id="payQrAmount">the bill</strong> already filled in — the amount cannot be edited in the UPI app. Pay there; when it sends you back to this page, the bill copy is generated automatically.</p>
+                <p class="pay-link" id="payQrLink"></p>
+              </div>
+            </div>
+
+            <div id="payStatus"></div>
+
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Payment history</h3>
+              <span class="badge badge-grey" id="payCountBadge">0 payments</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">Paid on</th><th scope="col">Amount</th><th scope="col">UPI app</th><th scope="col">Status</th><th scope="col">Receipt</th></tr>
+                </thead>
+                <tbody id="payTableBody"></tbody>
+              </table>
+            </div>
+            <div class="notice mt-1" id="payIntegrationNote"></div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="receiptCard">
+          <div class="card-head no-print">
+            <h3 class="card-title">Bill copy &amp; payment receipt</h3>
+            <div class="row-actions">
+              <button class="btn btn-primary btn-sm" type="button" id="receiptPrint">Print / save PDF</button>
+              <button class="btn btn-outline btn-sm" type="button" id="receiptDownload">Download receipt</button>
+            </div>
+          </div>
+          <div id="receiptSheet"></div>
+        </div>
+      </section>
+
+      <!-- 8. RECOMMENDATIONS -->
+      <section class="section" id="sec-recommendations">
+        <div class="grid g-2">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">AI energy saving recommendations</h3></div>
+            <div id="recList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Detected high-consumption anomalies</h3>
+              <span class="badge badge-red" id="anomThreshBadge"></span>
+            </div>
+            <div class="table-wrap"><table id="anomTable"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. REPORTS -->
+      <section class="section" id="sec-reports">
+        <div class="card mb-15 no-print">
+          <div class="card-head"><h3 class="card-title">Downloadable reports &amp; print</h3></div>
+          <div class="row-actions">
+            <button class="btn btn-primary" type="button" id="dlSampleCsv">Download consumption CSV</button>
+            <button class="btn btn-outline" type="button" id="dlPredCsv">Download prediction history CSV</button>
+            <button class="btn btn-outline" type="button" id="dlEvalCsv">Download model metrics CSV</button>
+            <button class="btn btn-outline" type="button" id="btnPrint">Print / save PDF</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Executive summary report</h3><span class="badge">VoltPredict AI</span></div>
+          <div id="execSummary"></div>
+        </div>
+      </section>
+
+      <!-- 10. PROFILE -->
+      <section class="section" id="sec-profile">
+        <div class="grid g-2">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">User profile &amp; tariff preferences</h3></div>
+            <form id="profileForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="prof_name">Full name</label><input type="text" id="prof_name" required /></div>
+                <div class="field"><label for="prof_email">Email</label><input type="email" id="prof_email" disabled /></div>
+                <div class="field"><label for="prof_city">City</label><input type="text" id="prof_city" required /></div>
+                <div class="field"><label for="prof_occ">Default occupants</label><input type="number" id="prof_occ" min="1" max="30" required /></div>
+                <div class="field span-2">
+                  <label for="prof_tariff">Default tariff</label>
+                  <select id="prof_tariff">
+                    <option value="domestic">Domestic (LT-1)</option>
+                    <option value="commercial">Commercial (LT-2)</option>
+                    <option value="industrial">Industrial (LT-3)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary mt-1">Save preferences</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Account &amp; data</h3></div>
+            <div id="accountPanel"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
