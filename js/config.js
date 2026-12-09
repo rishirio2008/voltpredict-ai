@@ -4,6 +4,6 @@
    Leave both blank to keep the app in browser-local mode.
    ========================================================================== */
 window.VP_CONFIG = window.VP_CONFIG || {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://gxatvfscfkmlqgvutdhh.supabase.co",
+  supabaseAnonKey: "sb_publishable_A7D3vn7tSLg-rSGw29YxTw_ep8l5WSV"
 };
