@@ -13,6 +13,9 @@ await cp(join(root, "index.html"), join(out, "index.html"));
 for (const dir of ["css", "js"]) {
   await cp(join(root, dir), join(out, dir), { recursive: true });
 }
+for (const f of ["robots.txt", "sitemap.xml"]) {
+  try { await cp(join(root, f), join(out, f)); } catch (e) { /* skip if missing */ }
+}
 
 const files = [];
 async function walk(dir, prefix = "") {

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://voltpredict-ai.vercel.app/sitemap.xml
