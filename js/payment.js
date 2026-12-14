@@ -60,10 +60,15 @@
     return APPS[APPS.length - 1];
   }
 
+  var APOS = String.fromCharCode(39);
+
   function esc(v) {
-    return String(v == null ? "" : v).replace(/[&<>"\x27]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
+    return String(v == null ? "" : v)
+      .split("&").join("&amp;")
+      .split("<").join("&lt;")
+      .split(">").join("&gt;")
+      .split('"').join("&quot;")
+      .split(APOS).join("&#39;");
   }
   function money(n) {
     return "₹" + (Math.round(Number(n) * 100) / 100).toLocaleString("en-IN", {
