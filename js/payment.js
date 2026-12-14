@@ -216,9 +216,9 @@
     /* the static note still names the old wallet */
     var note = document.querySelector(".pay-qr-copy .summary-note");
     if (note) {
-      note.innerHTML = "This QR carries <strong id=\"payQrAmount\">the bill</strong> " +
-        "already filled in — the amount cannot be edited in the UPI app. Pay there; " +
-        "when it sends you back to this page, the bill copy is generated automatically.";
+      note.innerHTML = "This QR carries <strong id='payQrAmount'>the bill</strong> " +
+        "already filled in; the amount cannot be edited in the UPI app. Pay there, " +
+        "and the bill copy is generated when you come back to this page.";
     }
 
     /* the raw upi:// line repeats the payee handle, so keep it off screen */
