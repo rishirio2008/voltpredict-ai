@@ -182,6 +182,41 @@
     "</div>";
   }
 
+  /* Always name the real payee next to the QR. The bill is named TNEB, but the
+     money reaches the app owner's private wallet, and the screen must say so. */
+  function labelPayee() {
+    var copy = document.querySelector(".pay-qr-copy");
+    if (copy && !document.getElementById("payQrOwnerNote")) {
+      var note = document.createElement("p");
+      note.id = "payQrOwnerNote";
+      note.className = "notice is-warn";
+      note.style.marginTop = "0.2rem";
+      note.style.maxWidth = "46ch";
+      note.innerHTML = "<strong>Payment goes to " + esc(CONFIG.businessName) +
+        ", not to TNEB.</strong> The money reaches " + esc(CONFIG.payeeName) +
+        " in a private FamPay wallet (" + esc(CONFIG.payeeVpa) +
+        "). TNEB and other electricity boards do not receive it.";
+      var link = document.getElementById("payQrLink");
+      if (link && link.parentNode === copy) copy.insertBefore(note, link);
+      else copy.appendChild(note);
+    }
+    var card = document.querySelector(".pay-qr-card");
+    if (card && !document.getElementById("payQrWalletTag")) {
+      var tag = document.createElement("p");
+      tag.id = "payQrWalletTag";
+      tag.textContent = "Private wallet of the app owner · not TNEB";
+      tag.style.cssText = "margin:0.4rem 0 0;line-height:1.3;color:#fca5a5;" +
+        "font-weight:600;font-size:0.64rem;letter-spacing:0.03em";
+      card.appendChild(tag);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", labelPayee);
+  } else {
+    labelPayee();
+  }
+
   window.VP.payment = {
     CONFIG: CONFIG,
     APPS: APPS,
