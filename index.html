@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light" />
 <title>VoltPredict AI — Smart Electricity Consumption Prediction Using ML</title>
-<meta name="description" content="VoltPredict AI predicts your electricity consumption and monthly bill using machine learning. Log smart meter readings, get ML forecasts, calculate bills and pay via UPI. Free, browser-based energy intelligence." />
-<meta name="keywords" content="electricity consumption prediction, energy forecasting, machine learning, electricity bill calculator, smart meter, energy analytics, UPI payment, power consumption, kWh, India electricity tariff" />
+<meta name="description" content="VoltPredict AI predicts your electricity consumption and monthly bill using machine learning. Log smart meter readings, get ML forecasts, calculate bills and estimate your electricity tariff. Free, browser-based energy intelligence." />
+<meta name="keywords" content="electricity consumption prediction, energy forecasting, machine learning, electricity bill calculator, smart meter, energy analytics, tariff estimate, power consumption, kWh, India electricity tariff" />
 <meta name="author" content="VoltPredict AI" />
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="google26e6e7b07e64769e" />
@@ -15,7 +15,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="VoltPredict AI — Smart Electricity Consumption Prediction Using ML" />
-<meta property="og:description" content="Predict your electricity consumption and monthly bill using machine learning. Log smart meter readings, get ML forecasts, calculate bills and pay via UPI." />
+<meta property="og:description" content="Predict your electricity consumption and monthly bill using machine learning. Log smart meter readings, get ML forecasts, calculate bills and estimate your tariff." />
 <meta property="og:url" content="https://voltpredict-ai.vercel.app/" />
 <meta property="og:site_name" content="VoltPredict AI" />
 <meta property="og:locale" content="en_IN" />
@@ -23,7 +23,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="VoltPredict AI — Smart Electricity Consumption Prediction Using ML" />
-<meta name="twitter:description" content="Predict your electricity consumption and monthly bill using machine learning. Log smart meter readings, get ML forecasts, calculate bills and pay via UPI." />
+<meta name="twitter:description" content="Predict your electricity consumption and monthly bill using machine learning. Log smart meter readings, get ML forecasts, calculate bills and estimate your tariff." />
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -31,7 +31,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "VoltPredict AI",
-  "description": "Smart electricity consumption prediction using machine learning. Predicts daily, weekly and monthly power usage, estimates bills and supports UPI payments.",
+  "description": "Smart electricity consumption prediction using machine learning. Predicts daily, weekly and monthly power usage and estimates electricity bills.",
   "url": "https://voltpredict-ai.vercel.app/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Web Browser",
@@ -45,7 +45,7 @@
     "Machine learning forecasting (Linear Regression and Random Forest)",
     "Electricity bill calculator",
     "Smart meter reading log",
-    "UPI payment integration",
+    "Electricity tariff estimate",
     "Energy saving recommendations"
   ]
 }
@@ -246,7 +246,7 @@
       <button class="nav-btn" type="button" data-sec="analytics">Interactive Analytics</button>
       <p class="nav-label">Billing &amp; insights</p>
       <button class="nav-btn" type="button" data-sec="calculator">Bill Calculator (₹)</button>
-      <button class="nav-btn" type="button" data-sec="payment">Pay Bill (UPI)</button>
+      <button class="nav-btn" type="button" data-sec="payment">Bill Estimate</button>
       <button class="nav-btn" type="button" data-sec="recommendations">Smart Recommendations</button>
       <button class="nav-btn" type="button" data-sec="reports">Reports &amp; Exports</button>
       <p class="nav-label">Account</p>
@@ -518,84 +518,27 @@
       </div>
     </section>
 
-    <!-- 7b. PAY BILL (UPI) -->
+    <!-- 7b. BILL ESTIMATE (tariff only, no payments) -->
     <section class="section" id="sec-payment">
-      <div class="grid g-12 mb-15">
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">Pay your electricity bill</h3>
-            <span class="badge" id="payModeBadge">FamPay UPI</span>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">Estimate your electricity bill</h3>
+          <span class="badge badge-green" id="payModeBadge">Tariff estimate</span>
+        </div>
+        <div class="pay-mode" id="payMode">
+          <div class="seg" role="group" aria-label="What to estimate">
+            <button class="btn btn-outline btn-sm is-active" type="button" data-paymode="monthly">Monthly bill</button>
+            <button class="btn btn-outline btn-sm" type="button" data-paymode="daily">Daily usage</button>
           </div>
-          <div class="pay-mode" id="payMode">
-            <div class="seg" role="group" aria-label="What you are paying for">
-              <button class="btn btn-outline btn-sm is-active" type="button" data-paymode="monthly">Monthly bill</button>
-              <button class="btn btn-outline btn-sm" type="button" data-paymode="daily">Daily usage</button>
-            </div>
-            <div class="field pay-day hidden" id="payDayField">
-              <label for="payDay">Usage date</label>
-              <input type="date" id="payDay" />
-            </div>
+          <div class="field pay-day hidden" id="payDayField">
+            <label for="payDay">Usage date</label>
+            <input type="date" id="payDay" />
           </div>
-
-          <div id="payBillSummary"></div>
-
-          <h4 class="card-subtitle mt-1">Preferred UPI app</h4>
-          <div class="pay-apps" id="payApps" role="radiogroup" aria-label="UPI app"></div>
-
-          <div class="pay-actions mt-1">
-            <button class="btn btn-primary btn-block" type="button" id="payStartBtn">Pay with Google Pay</button>
-            <button class="btn btn-outline" type="button" id="payCopyLink">Copy payment link</button>
-          </div>
-          <p class="hint" id="payHint">Opens your UPI app with this bill's amount to Rishi R prefilled.</p>
-
-          <div class="pay-qr-block" id="payQrBlock">
-            <div class="pay-qr-media">
-              <div class="pay-qr-card">
-                <p class="pay-qr-payee">Rishi R</p>
-                <p class="pay-qr-vpa">9363910805@fam</p>
-                <div class="pay-qr-frame">
-                  <canvas id="payQr" width="232" height="232" role="img" aria-label="FamPay UPI QR code to pay Rishi R for the current bill"></canvas>
-                </div>
-                <p class="pay-qr-brand">famapp</p>
-              </div>
-            </div>
-            <div class="pay-qr-copy">
-              <h4 class="card-subtitle">Scan with any UPI app</h4>
-              <p class="summary-note">This is the payee's FamPay wallet QR with <strong id="payQrAmount">the bill</strong> already filled in — the amount cannot be edited in the UPI app. Pay there; when it sends you back to this page, the bill copy is generated automatically.</p>
-              <p class="pay-link" id="payQrLink"></p>
-            </div>
-          </div>
-
-          <div id="payStatus"></div>
-
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">Payment history</h3>
-            <span class="badge badge-grey" id="payCountBadge">0 payments</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th scope="col">Paid on</th><th scope="col">Amount</th><th scope="col">UPI app</th><th scope="col">Status</th><th scope="col">Receipt</th></tr>
-              </thead>
-              <tbody id="payTableBody"></tbody>
-            </table>
-          </div>
-          <div class="notice mt-1" id="payIntegrationNote"></div>
-        </div>
-      </div>
+        <div id="payBillSummary"></div>
 
-      <div class="card hidden" id="receiptCard">
-        <div class="card-head no-print">
-          <h3 class="card-title">Bill copy &amp; payment receipt</h3>
-          <div class="row-actions">
-            <button class="btn btn-primary btn-sm" type="button" id="receiptPrint">Print / save PDF</button>
-            <button class="btn btn-outline btn-sm" type="button" id="receiptDownload">Download receipt</button>
-          </div>
-        </div>
-        <div id="receiptSheet"></div>
+        <p class="notice mt-1" id="payEstimateNote">Estimate only — this page does not take payments. Pay your bill through your electricity board.</p>
       </div>
     </section>
 
